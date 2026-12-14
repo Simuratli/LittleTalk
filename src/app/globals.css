@@ -1,26 +1,228 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* LittleTalk brand palette */
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
+  --color-sage: var(--sage);
+  --color-subtle: var(--subtle);
+
+  /* Pastel tints for category surfaces + their matching "ink" colors */
+  --color-tint-lavender: var(--tint-lavender);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-butter: var(--tint-butter);
+  --color-tint-rose: var(--tint-rose);
+  --color-ink-lavender: var(--ink-lavender);
+  --color-ink-peach: var(--ink-peach);
+  --color-ink-sage: var(--ink-sage);
+  --color-ink-sky: var(--ink-sky);
+  --color-ink-butter: var(--ink-butter);
+  --color-ink-rose: var(--ink-rose);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
+
+  --animate-soundwave: soundwave 0.9s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.35s ease-out both;
+
+  @keyframes soundwave {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  color-scheme: light;
+  --background: #faf8f4;
+  --foreground: #343434;
+  --card: #ffffff;
+  --card-foreground: #343434;
+  --popover: #ffffff;
+  --popover-foreground: #343434;
+  /* Interactive lavender: a deeper shade of the brand lavender so white text and
+     icons on it meet WCAG AA contrast. */
+  --primary: #7a5fa3;
+  --primary-foreground: #ffffff;
+  --secondary: #f2edf8;
+  --secondary-foreground: #4b3b66;
+  --muted: #f3efe8;
+  /* #85817D is the brand muted tone; text uses a slightly deeper value to reach
+     4.5:1 contrast on the ivory background. */
+  --muted-foreground: #75716d;
+  --subtle: #85817d;
+  --accent: #f2edf8;
+  --accent-foreground: #4b3b66;
+  --destructive: #c2410c;
+  --border: #ebe5dc;
+  --input: #e4ddd2;
+  --ring: #a58bc7;
+  --radius: 1rem;
+
+  --lavender: #a58bc7;
+  --peach: #f2c9b5;
+  --sage: #a9bda5;
+
+  --tint-lavender: #f2edf8;
+  --tint-peach: #fcefe8;
+  --tint-sage: #eef3ec;
+  --tint-sky: #ebf2f7;
+  --tint-butter: #fbf4e2;
+  --tint-rose: #faedf0;
+  --ink-lavender: #6e5596;
+  --ink-peach: #a85d3e;
+  --ink-sage: #4f6b4a;
+  --ink-sky: #44708f;
+  --ink-butter: #8a6a1f;
+  --ink-rose: #9c4f61;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #1b1917;
+  --foreground: #f1ece6;
+  --card: #24211e;
+  --card-foreground: #f1ece6;
+  --popover: #2a2623;
+  --popover-foreground: #f1ece6;
+  --primary: #bfa8de;
+  --primary-foreground: #1b1917;
+  --secondary: #2f2839;
+  --secondary-foreground: #e3d8f2;
+  --muted: #2a2623;
+  --muted-foreground: #b0a9a1;
+  --subtle: #8f8881;
+  --accent: #2f2839;
+  --accent-foreground: #e3d8f2;
+  --destructive: #f59e7a;
+  --border: #36312c;
+  --input: #3d3732;
+  --ring: #a58bc7;
+
+  --tint-lavender: #2b2534;
+  --tint-peach: #33261f;
+  --tint-sage: #232a22;
+  --tint-sky: #1f2830;
+  --tint-butter: #2e281b;
+  --tint-rose: #322329;
+  --ink-lavender: #cdb8ea;
+  --ink-peach: #f0b89c;
+  --ink-sage: #b5cdb0;
+  --ink-sky: #a9cbe3;
+  --ink-butter: #e6cd8a;
+  --ink-rose: #ebb0be;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--lavender) 35%, transparent);
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    letter-spacing: -0.01em;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Practice mode: translations are blurred until hovered / tapped. */
+[data-translations="hidden"] .lt-translation {
+  filter: blur(5px);
+  transition: filter 0.2s ease;
+  user-select: none;
+}
+[data-translations="hidden"] .lt-translation:hover,
+[data-translations="hidden"] .lt-translation:active,
+[data-translations="hidden"] .lt-reveal:focus-within .lt-translation {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

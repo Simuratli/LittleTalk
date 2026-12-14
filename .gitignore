@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/audio-samples
+/audio-generation.log
+/.audio-cache
+!.env.example
